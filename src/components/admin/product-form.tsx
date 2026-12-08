@@ -128,7 +128,7 @@ export function ProductForm({
         <div className="sm:col-span-2">
           <Label className="text-xs">Storefront category</Label>
           <p className="mt-0.5 text-[11px] text-muted-foreground">
-            Controls shop filters and collection URL (e.g. Traditional Wear → /collections/traditional-wear).
+            Controls shop filters and category deep links (e.g. Hoodies → /shop?category=hoodies).
           </p>
           <select
             className="mt-2 w-full max-w-md border border-input bg-background px-3 py-2 text-sm"
@@ -142,7 +142,7 @@ export function ProductForm({
             ))}
           </select>
           <p className="mt-1.5 text-[11px] text-muted-foreground">
-            Collection: /collections/{categoryToSlug(form.category || "Necklaces")}
+            Shop link: /shop?category={categoryToSlug(form.category || "Tees")}
           </p>
         </div>
         <Field

@@ -126,20 +126,13 @@ function Filters({ filters, categoryOptions, priceBrackets, products, onChange }
         </label>
       </FilterSection>
 
-      <FilterSection title="New arrivals & bestsellers">
+      <FilterSection title="New arrivals">
         <label className="flex cursor-pointer items-center gap-2.5 text-sm">
           <Checkbox
             checked={filters.badges.includes("NEW")}
             onCheckedChange={() => onChange({ badges: toggle(filters.badges, "NEW") })}
           />
-          New arrivals
-        </label>
-        <label className="flex cursor-pointer items-center gap-2.5 text-sm">
-          <Checkbox
-            checked={filters.badges.includes("BESTSELLER")}
-            onCheckedChange={() => onChange({ badges: toggle(filters.badges, "BESTSELLER") })}
-          />
-          Bestsellers
+          New arrivals only
         </label>
       </FilterSection>
 
@@ -254,7 +247,6 @@ function ShopPage() {
               <option value="new">Newest</option>
               <option value="low">Price: Low to High</option>
               <option value="high">Price: High to Low</option>
-              <option value="best">Bestselling</option>
             </select>
           </div>
         </div>

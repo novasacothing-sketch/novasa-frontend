@@ -46,14 +46,19 @@ export const FOUNDER_STORY = {
 const heroScrollLegacy =
   (import.meta.env.VITE_HERO_SCROLL_VIDEO as string | undefined)?.trim() || undefined;
 
+const DEFAULT_HERO_VIDEO_DESKTOP =
+  "https://res.cloudinary.com/wqqwyp5t/video/upload/v1796734710/10378786-uhd_4096_2160_25fps.mp4";
+const DEFAULT_HERO_VIDEO_MOBILE =
+  "https://res.cloudinary.com/wqqwyp5t/video/upload/v1796734705/7667424-uhd_4096_2160_25fps.mp4";
+
 export const HERO_VIDEO_MOBILE_SRC =
   (import.meta.env.VITE_HERO_VIDEO_MOBILE as string | undefined)?.trim() ||
   heroScrollLegacy ||
-  "/hero-fashion-film.mp4";
+  DEFAULT_HERO_VIDEO_MOBILE;
 
 export const HERO_VIDEO_DESKTOP_SRC =
   (import.meta.env.VITE_HERO_VIDEO_DESKTOP as string | undefined)?.trim() ||
-  "/hero-fashion-film-desktop.mp4";
+  DEFAULT_HERO_VIDEO_DESKTOP;
 
 export const HERO_SCROLL_VIDEO_SRC = HERO_VIDEO_MOBILE_SRC;
 

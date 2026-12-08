@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { LazyImage } from "@/components/ui/lazy-image";
 import { ADMIN_LOGIN_VIDEO_SRC, BRAND } from "@/lib/cms-settings";
+import { cloudinaryHeroVideoUrl } from "@/lib/cloudinary-video-poster";
 import { media } from "@/lib/catalog";
 import { galleryFromProducts, MARKETING_IMAGE_FALLBACK, pickCloudinaryImage } from "@/lib/marketing-images";
 import { usePublicProducts } from "@/lib/use-public-products";
@@ -25,13 +26,13 @@ export function AdminLoginShowcase() {
       {useVideo ? (
         <video
           className="absolute inset-0 h-full w-full object-cover"
-          src={ADMIN_LOGIN_VIDEO_SRC}
+          src={cloudinaryHeroVideoUrl(ADMIN_LOGIN_VIDEO_SRC, "mobile")}
           poster={poster}
           autoPlay
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="auto"
           onError={() => setUseVideo(false)}
         />
       ) : (

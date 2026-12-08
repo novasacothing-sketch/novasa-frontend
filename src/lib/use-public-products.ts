@@ -7,6 +7,7 @@ import {
   categoriesFromProducts,
   categoryToSlug,
   displayCategoryLabel,
+  filterStorefrontProducts,
   productMatchesCategorySlug,
 } from "@/lib/product-categories";
 import { applyDiwaliPricing, applyDiwaliPricingList } from "@/lib/promotions";
@@ -51,7 +52,7 @@ function mergeCatalog(apiList: ApiProduct[]): Product[] {
   return applyDiwaliPricingList(staticProducts);
 }
 
-export type ProductSort = "featured" | "new" | "low" | "high" | "best";
+export type ProductSort = "featured" | "new" | "low" | "high";
 
 export function sortPublicProducts(list: Product[], sort: ProductSort): Product[] {
   const copy = [...list];
@@ -62,8 +63,6 @@ export function sortPublicProducts(list: Product[], sort: ProductSort): Product[
       return copy.sort((a, b) => b.price - a.price);
     case "new":
       return copy.sort((a, b) => b.slug.localeCompare(a.slug));
-    case "best":
-      return copy.sort((a, b) => (b.reviews ?? 0) - (a.reviews ?? 0) || b.rating - a.rating);
     default:
       return copy.sort((a, b) => a.name.localeCompare(b.name));
   }
@@ -72,25 +71,27 @@ export function sortPublicProducts(list: Product[], sort: ProductSort): Product[
 export async function fetchPublicProducts(): Promise<Product[]> {
   try {
     const res = await apiFetch<{ products: ApiProduct[] }>("/products");
-    const merged = mergeCatalog(res.products);
+    const merged = filterStorefrontProducts(mergeCatalog(res.products));
     if (merged.length) writeCatalogCache(merged);
     return merged;
   } catch {
     const cached = readCatalogCache();
-    if (cached?.length) return cached;
+    if (cached?.length) return filterStorefrontProducts(cached);
     if (prefersRemoteApi) return [];
-    return applyDiwaliPricingList(staticProducts);
+    return filterStorefrontProducts(applyDiwaliPricingList(staticProducts));
   }
 }
 
 export function usePublicProducts() {
   const cached = readCatalogCache();
-  const placeholder = cached ?? (prefersRemoteApi ? undefined : staticProducts);
+  const placeholderRaw = cached ?? (prefersRemoteApi ? undefined : staticProducts);
+  const placeholder = placeholderRaw ? filterStorefrontProducts(placeholderRaw) : undefined;
 
   return useQuery({
     queryKey: ["public", "products", "diwali-25"],
     queryFn: fetchPublicProducts,
     placeholderData: placeholder,
+    select: filterStorefrontProducts,
     staleTime: 5 * 60_000,
     gcTime: 30 * 60_000,
     refetchOnWindowFocus: false,

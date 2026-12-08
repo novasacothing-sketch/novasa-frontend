@@ -2,6 +2,8 @@ import type { Product } from "@/lib/catalog";
 import { productMatchesCategoryLabels } from "@/lib/product-categories";
 import { isCloudinaryUrl } from "@/lib/product-images";
 
+export { CATEGORY_MARKETING_IMAGES, categoryMarketingImage } from "@/lib/category-marketing-images";
+
 /** Safe fallback when static `/catalog/` assets are not on the CDN. */
 export const MARKETING_IMAGE_FALLBACK =
   "https://res.cloudinary.com/cozu2jtr/image/upload/w_900,f_auto,q_auto/v1792484857/twinklingz/nec-57165-1-1.png";

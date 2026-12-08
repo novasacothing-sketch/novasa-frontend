@@ -119,7 +119,11 @@ function Page() {
         <nav className="mb-6 text-xs text-muted-foreground" aria-label="Breadcrumb">
           <Link to="/" className="hover:text-foreground">Home</Link>
           <span className="mx-1.5">/</span>
-          <Link to="/collections/$slug" params={{ slug: categorySlug }} className="hover:text-foreground">
+          <Link
+            to="/shop"
+            search={{ category: categorySlug }}
+            className="hover:text-foreground"
+          >
             {product.category}
           </Link>
           <span className="mx-1.5">/</span>

@@ -1,4 +1,5 @@
 import { catalogEntries } from "@/lib/catalog-data.generated";
+import { categoryMarketingImage } from "@/lib/category-marketing-images";
 import { displayCategoryLabel } from "@/lib/product-categories";
 
 export type Product = {
@@ -67,8 +68,7 @@ export const allCatalogImages: string[] = catalogEntries.flatMap((e) => [...e.im
 export const galleryImages: string[] = allCatalogImages.slice(0, 24);
 
 export function categoryHeroImage(category: string): string {
-  const match = products.find((p) => displayCategoryLabel(p.category) === displayCategoryLabel(category));
-  return match?.image ?? media.categoriesImage;
+  return categoryMarketingImage(displayCategoryLabel(category));
 }
 
 export { categoryNames } from "@/lib/product-categories";

@@ -1,15 +1,18 @@
 type CategorisedProduct = { category: string };
 
-/** Primary catalogue categories (admin + shop filters + collections). */
-export const STOREFRONT_CATEGORIES = [
-  "Women",
-  "Men",
-  "Hoodies",
-  "Tees",
-  "Pants & Shorts",
-  "Streetwear",
-  "Accessories",
-] as const;
+/** Primary catalogue categories (admin + shop filters + nav). */
+export const STOREFRONT_CATEGORIES = ["Women", "Men", "Hoodies", "Tees", "Streetwear"] as const;
+
+/** Retired from the storefront UI (legacy URLs / admin labels may still reference these). */
+export const HIDDEN_STOREFRONT_CATEGORIES = new Set<string>(["Pants & Shorts", "Accessories"]);
+
+export function isHiddenStorefrontCategory(category: string): boolean {
+  return HIDDEN_STOREFRONT_CATEGORIES.has(displayCategoryLabel(category));
+}
+
+export function filterStorefrontProducts<T extends CategorisedProduct>(products: T[]): T[] {
+  return products.filter((p) => !isHiddenStorefrontCategory(p.category));
+}
 
 /** Homepage “Shop by category” row (includes editorial New Arrivals). */
 export const categoryNames = [...STOREFRONT_CATEGORIES, "New Arrivals"] as const;
@@ -68,6 +71,7 @@ export function shopCategoryOptions(products: CategorisedProduct[]): ShopCategor
   const counts = new Map<string, number>();
   for (const p of products) {
     const name = displayCategoryLabel(p.category);
+    if (isHiddenStorefrontCategory(name)) continue;
     counts.set(name, (counts.get(name) ?? 0) + 1);
   }
 
@@ -80,7 +84,7 @@ export function shopCategoryOptions(products: CategorisedProduct[]): ShopCategor
     seen.add(name);
   }
   for (const name of [...counts.keys()].sort((a, b) => a.localeCompare(b))) {
-    if (!seen.has(name)) ordered.push(name);
+    if (!seen.has(name) && !isHiddenStorefrontCategory(name)) ordered.push(name);
   }
 
   return ordered.map((name) => ({ name, count: counts.get(name) ?? 0 }));

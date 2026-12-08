@@ -23,11 +23,11 @@ function NavLink({
   className: string;
   onNavigate?: () => void;
 }) {
-  if (item.kind === "collection") {
+  if (item.kind === "category") {
     return (
       <Link
-        to="/collections/$slug"
-        params={{ slug: item.slug }}
+        to="/shop"
+        search={{ category: item.slug }}
         className={className}
         onClick={onNavigate}
       >
@@ -188,7 +188,7 @@ export function SiteHeader() {
                 autoFocus
                 value={term}
                 onChange={(e) => setTerm(e.target.value)}
-                placeholder="Search products, categories, collections..."
+                placeholder="Search products and categories..."
                 className="w-full bg-transparent px-4 py-3 outline-none"
               />
             </div>

@@ -5,13 +5,9 @@ import { Button } from "@/components/ui/button";
 import { LazyImage } from "@/components/ui/lazy-image";
 import { ProductCard } from "@/components/product-card";
 import { SOCIAL, STORY_COPY } from "@/lib/cms-settings";
-import { categoryHeroImage, formatPrice, galleryImages, media } from "@/lib/catalog";
+import { formatPrice, galleryImages, media } from "@/lib/catalog";
 import { categoryNames } from "@/lib/product-categories";
-import {
-  categoryImageFromProducts,
-  galleryFromProducts,
-  pickCloudinaryImage,
-} from "@/lib/marketing-images";
+import { categoryMarketingImage, galleryFromProducts, pickCloudinaryImage } from "@/lib/marketing-images";
 import { categoryToSlug, usePublicProducts } from "@/lib/use-public-products";
 import { SectionHeading } from "@/components/home/section-heading";
 import { useStore } from "@/components/store-provider";
@@ -19,7 +15,6 @@ import { apiFetch } from "@/lib/api";
 import { toast } from "sonner";
 
 export function CategorySection() {
-  const { data: products = [] } = usePublicProducts();
   return (
     <section className="bg-background px-5 py-24 lg:px-10">
       <SectionHeading eyebrow="DISCOVER" title="Shop by Category" />
@@ -28,8 +23,8 @@ export function CategorySection() {
           const body = (
             <>
               <LazyImage
-                src={categoryImageFromProducts(products, name, categoryHeroImage(name))}
-                alt={`${name} sample collection`}
+                src={categoryMarketingImage(name)}
+                alt={`${name} category`}
                 optimizeWidth={640}
                 width={640}
                 height={853}
@@ -39,7 +34,7 @@ export function CategorySection() {
               <div className="absolute inset-x-0 bottom-0 p-5 text-primary-foreground">
                 <h3 className="font-display text-2xl">{name}</h3>
                 <span className="mt-2 flex items-center gap-2 text-[10px] tracking-[0.16em] opacity-0 transition group-hover:opacity-100">
-                  EXPLORE COLLECTION <ArrowRight className="size-3" />
+                  SHOP CATEGORY <ArrowRight className="size-3" />
                 </span>
               </div>
             </>
@@ -53,8 +48,8 @@ export function CategorySection() {
           ) : (
             <Link
               key={name}
-              to="/collections/$slug"
-              params={{ slug: categoryToSlug(name) }}
+              to="/shop"
+              search={{ category: categoryToSlug(name) }}
               className={cls}
             >
               {body}
@@ -115,26 +110,9 @@ export function CampaignSection() {
             Layered fits, cargos, and chrome details — styled for women and men who dress loud.
           </p>
           <Button asChild className="mt-8 bg-primary-foreground text-primary">
-            <Link to="/collections">SHOP THE EDIT</Link>
+            <Link to="/shop">SHOP THE EDIT</Link>
           </Button>
         </div>
-      </div>
-    </section>
-  );
-}
-
-export function BestsellersSection() {
-  const { data: products = [] } = usePublicProducts();
-  const picks = products.slice(0, 8);
-  return (
-    <section className="bg-background py-24">
-      <SectionHeading eyebrow="LOVED BY OUR CUSTOMERS" title="Most Loved" />
-      <div className="no-scrollbar flex snap-x gap-5 overflow-x-auto px-5 lg:px-[max(2.5rem,calc((100vw-80rem)/2))]">
-        {picks.map((p) => (
-          <div className="min-w-[72vw] snap-start sm:min-w-[40vw] lg:min-w-[280px]" key={p.id}>
-            <ProductCard product={p} showRating priority={picks.indexOf(p) < 2} />
-          </div>
-        ))}
       </div>
     </section>
   );
@@ -222,7 +200,7 @@ export function EditSection() {
       <div className="mx-auto grid max-w-7xl grid-cols-2 gap-3 md:grid-cols-4">
         {edits.map((e, i) => (
           <Link
-            to="/collections"
+            to="/shop"
             key={e}
             className={`group relative overflow-hidden ${i === 0 || i === 5 ? "col-span-2 row-span-2 aspect-[4/3]" : "aspect-square"}`}
           >
