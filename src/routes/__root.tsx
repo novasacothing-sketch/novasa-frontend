@@ -18,6 +18,7 @@ import { CustomerAuthProvider } from "@/components/customer-auth-provider";
 import { fetchPublicProducts } from "@/lib/use-public-products";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { WhatsAppFloatButton } from "@/components/whatsapp-float-button";
 import { Toaster } from "@/components/ui/sonner";
 
 function NotFoundComponent() {
@@ -133,7 +134,7 @@ function RootComponent() {
   useEffect(() => {
     if (isAdmin) return;
     void queryClient.prefetchQuery({
-      queryKey: ["public", "products", "novasa-drop"],
+      queryKey: ["public", "products", "diwali-25"],
       queryFn: fetchPublicProducts,
       staleTime: 5 * 60_000,
     });
@@ -146,6 +147,7 @@ function RootComponent() {
           {!isAdmin && <SiteHeader />}
           <Outlet />
           {!isAdmin && <SiteFooter />}
+          {!isAdmin && <WhatsAppFloatButton />}
           <Toaster richColors position="top-center" />
         </StoreProvider>
       </CustomerAuthProvider>

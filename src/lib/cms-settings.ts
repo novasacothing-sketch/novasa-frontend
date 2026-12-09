@@ -1,28 +1,29 @@
 /** Editable storefront copy — wire to admin CMS when backend is live. */
 
+import { NOVASA_BUSINESS } from "@/lib/novasa-business";
+import { NOVASA_ANNOUNCEMENT_BAR } from "@/lib/promotions";
+
 export const BRAND = {
   name: "Novasa",
-  subBrand: "Gen Z fits for her & him",
-  tagline: "Dress loud. Move different.",
-  category: "Gen Z Clothing",
+  subBrand: `${NOVASA_BUSINESS.productLine} · ${NOVASA_BUSINESS.qualityTagline}`,
+  tagline: `${NOVASA_BUSINESS.audienceLabel} · ${NOVASA_BUSINESS.instagramHandle}`,
+  category: "Premium Streetwear",
 } as const;
-
-import { NOVASA_ANNOUNCEMENT_BAR } from "@/lib/promotions";
 
 export const ANNOUNCEMENT_BAR = NOVASA_ANNOUNCEMENT_BAR;
 
 export const SOCIAL = {
-  instagramHandle: "@novasa.studio",
-  instagramUrl: "https://www.instagram.com/",
+  instagramHandle: NOVASA_BUSINESS.instagramHandle,
+  instagramUrl: NOVASA_BUSINESS.instagramUrl,
 } as const;
 
 export const RETURN_REFUND_POLICY =
   "Easy returns within 7 days on unworn items with tags. Refunds processed after quality check.";
 
 export const STORY_COPY = {
-  headline: "Street to scroll — fits that hit",
-  body: `Novasa is built for Gen Z women and men who want loud silhouettes, clean fits, and drops that feel like your feed IRL. Every piece is styled for rotation — hoodies, cargos, mesh layers, and accessories that actually ship.`,
-  highlight: "Main character energy, daily.",
+  headline: NOVASA_BUSINESS.productLine,
+  body: `${NOVASA_BUSINESS.qualityTagline}. Based in ${NOVASA_BUSINESS.locationShort}, we drop premium streetwear tees and fits made for women who want quality fabric, trending cuts, and honest pricing. DM us on ${NOVASA_BUSINESS.instagramHandle} or join our WhatsApp community for restocks and new drops.`,
+  highlight: "Best quality. Most trending.",
 } as const;
 
 export const FOUNDER_STORY = {

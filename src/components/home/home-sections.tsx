@@ -13,7 +13,6 @@ import {
   MARKETING_STORY_IMAGE,
   categoryMarketingImage,
   galleryFromProducts,
-  marketingImageAt,
 } from "@/lib/marketing-images";
 import { categoryToSlug, usePublicProducts } from "@/lib/use-public-products";
 import { SectionHeading } from "@/components/home/section-heading";
@@ -184,44 +183,6 @@ export function ShopTheLookSection() {
             </div>
           </div>
         </div>
-      </div>
-    </section>
-  );
-}
-
-export function EditSection() {
-  const edits = [
-    "Street Core",
-    "Night Out",
-    "Campus Fits",
-    "Oversized Era",
-    "Minimal Heat",
-    "Giftable",
-  ];
-  return (
-    <section className="bg-background px-5 py-24 lg:px-10">
-      <SectionHeading eyebrow="CURATED FOR YOU" title="The Novasa Edit" />
-      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-3 md:grid-cols-4">
-        {edits.map((e, i) => (
-          <Link
-            to="/shop"
-            key={e}
-            className={`group relative overflow-hidden ${i === 0 || i === 5 ? "col-span-2 row-span-2 aspect-[4/3]" : "aspect-square"}`}
-          >
-            <LazyImage
-              src={marketingImageAt(i + 2, 800)}
-              alt={`${e} streetwear edit`}
-              optimizeWidth={640}
-              width={640}
-              height={480}
-              className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-card-shade" />
-            <h3 className="absolute bottom-5 left-5 font-display text-2xl text-primary-foreground sm:text-3xl">
-              {e}
-            </h3>
-          </Link>
-        ))}
       </div>
     </section>
   );

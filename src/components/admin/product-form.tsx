@@ -55,11 +55,15 @@ export function ProductForm({
         token,
       });
     },
-    onSuccess: (res) => {
+    onSuccess: async (res) => {
       toast.success(mode === "edit" ? "Product updated" : "Product created");
-      qc.invalidateQueries({ queryKey: ["admin", "products"] });
-      qc.invalidateQueries({ queryKey: ["public", "products"] });
-      if (productId) qc.invalidateQueries({ queryKey: ["admin", "product", productId] });
+      await Promise.all([
+        qc.invalidateQueries({ queryKey: ["admin", "products"] }),
+        qc.invalidateQueries({ queryKey: ["public", "products"] }),
+        productId
+          ? qc.invalidateQueries({ queryKey: ["admin", "product", productId] })
+          : Promise.resolve(),
+      ]);
       if (res.product) onSaved?.(res.product);
     },
     onError: (e: Error) => toast.error(e.message),

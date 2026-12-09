@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { apiFetch, type PublicSiteSettings } from "@/lib/api";
 import { ANNOUNCEMENT_BAR, BRAND, RETURN_REFUND_POLICY, SOCIAL, STORY_COPY } from "@/lib/cms-settings";
+import { NOVASA_BUSINESS } from "@/lib/novasa-business";
 
 const fallback: PublicSiteSettings = {
   brandName: BRAND.name,
@@ -9,14 +10,14 @@ const fallback: PublicSiteSettings = {
   announcementBar: ANNOUNCEMENT_BAR,
   contact: {
     email: "",
-    phone: "",
-    whatsapp: "",
-    addressLine1: "",
+    phone: NOVASA_BUSINESS.phoneDisplay,
+    whatsapp: NOVASA_BUSINESS.phoneDisplay,
+    addressLine1: NOVASA_BUSINESS.addressLine1,
     addressLine2: "",
-    city: "",
-    state: "",
-    pinCode: "",
-    country: "India",
+    city: "Gota",
+    state: NOVASA_BUSINESS.state,
+    pinCode: NOVASA_BUSINESS.pinCode,
+    country: NOVASA_BUSINESS.country,
   },
   social: { ...SOCIAL },
   returnRefundPolicy: RETURN_REFUND_POLICY,

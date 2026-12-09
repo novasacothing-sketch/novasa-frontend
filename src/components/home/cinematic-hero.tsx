@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } fro
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { HERO_VIDEO_DESKTOP_SRC, HERO_VIDEO_MOBILE_SRC } from "@/lib/cms-settings";
+import { NOVASA_BUSINESS } from "@/lib/novasa-business";
 import { media } from "@/lib/catalog";
 import { optimizeImageUrl } from "@/lib/cloudinary-url";
 import { cloudinaryHeroVideoUrl, cloudinaryVideoPosterUrl } from "@/lib/cloudinary-video-poster";
@@ -255,11 +256,14 @@ export function CinematicHero() {
           <div className="max-w-4xl">
             <p className="font-display text-5xl sm:text-7xl lg:text-8xl">NOVASA</p>
             <p className="mt-4 font-display text-2xl leading-snug sm:text-4xl">
-              Gen Z fits for her &amp; him.
+              {NOVASA_BUSINESS.productLine}
             </p>
-            <p className="mt-3 font-script text-lg tracking-[0.35em] text-accent sm:text-xl">STUDIO DROP</p>
+            <p className="mt-3 font-script text-lg tracking-[0.35em] text-accent sm:text-xl">
+              {NOVASA_BUSINESS.qualityTagline.toUpperCase()}
+            </p>
             <p className="mx-auto mt-5 max-w-lg text-sm tracking-[0.18em] text-primary-foreground/90 sm:text-base">
-              Dress loud. Move different.
+              {NOVASA_BUSINESS.audienceLabel} · {NOVASA_BUSINESS.instagramHandle} · 📍{" "}
+              {NOVASA_BUSINESS.locationShort}
             </p>
             <Button
               asChild

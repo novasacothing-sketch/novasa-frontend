@@ -1,11 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CinematicHero } from "@/components/home/cinematic-hero";
+import { ConnectSection } from "@/components/home/connect-section";
 import { DiwaliOfferSection } from "@/components/home/diwali-offer-section";
 import {
   BrandStorySection,
   CampaignSection,
   CategorySection,
-  EditSection,
   NewArrivalsSection,
   NewsletterSection,
   SocialSection,
@@ -37,10 +37,10 @@ function HomePage() {
       <NewArrivalsSection />
       <DiwaliOfferSection />
       <CampaignSection />
-      <EditSection />
       <BrandStorySection />
       <WhyNovasaSection />
       <SocialSection />
+      <ConnectSection />
       <NewsletterSection />
     </main>
   );
