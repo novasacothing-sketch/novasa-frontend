@@ -38,7 +38,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen bg-secondary text-foreground">
       <div className="mx-auto flex min-h-screen max-w-[1400px] flex-col lg:flex-row">
         <aside className="border-b border-border bg-background px-5 py-6 lg:w-64 lg:border-b-0 lg:border-r">
-          <p className="text-xs tracking-[.24em] text-accent">TWINKLINGZ</p>
+          <p className="text-xs tracking-[.24em] text-accent">NOVASA</p>
           <h1 className="font-display text-2xl">Admin</h1>
           <nav className="mt-8 space-y-1">
             {nav.map(({ to, label, icon: Icon }) => (
