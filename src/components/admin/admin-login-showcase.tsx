@@ -2,14 +2,13 @@ import { useEffect, useState } from "react";
 import { LazyImage } from "@/components/ui/lazy-image";
 import { ADMIN_LOGIN_VIDEO_SRC, BRAND } from "@/lib/cms-settings";
 import { cloudinaryHeroVideoUrl } from "@/lib/cloudinary-video-poster";
-import { media } from "@/lib/catalog";
-import { galleryFromProducts, MARKETING_IMAGE_FALLBACK, pickCloudinaryImage } from "@/lib/marketing-images";
+import { galleryFromProducts, MARKETING_HERO_STILL } from "@/lib/marketing-images";
 import { usePublicProducts } from "@/lib/use-public-products";
 
 export function AdminLoginShowcase() {
   const { data: products = [] } = usePublicProducts();
   const photos = galleryFromProducts(products, 8);
-  const poster = pickCloudinaryImage(products, media.heroImage || MARKETING_IMAGE_FALLBACK);
+  const poster = MARKETING_HERO_STILL;
   const [useVideo, setUseVideo] = useState(true);
   const [slide, setSlide] = useState(0);
 

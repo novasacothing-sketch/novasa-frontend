@@ -5,9 +5,16 @@ import { Button } from "@/components/ui/button";
 import { LazyImage } from "@/components/ui/lazy-image";
 import { ProductCard } from "@/components/product-card";
 import { SOCIAL, STORY_COPY } from "@/lib/cms-settings";
-import { formatPrice, galleryImages, media } from "@/lib/catalog";
+import { formatPrice } from "@/lib/catalog";
 import { categoryNames } from "@/lib/product-categories";
-import { categoryMarketingImage, galleryFromProducts, pickCloudinaryImage } from "@/lib/marketing-images";
+import {
+  MARKETING_CAMPAIGN_IMAGE,
+  MARKETING_LOOK_IMAGE,
+  MARKETING_STORY_IMAGE,
+  categoryMarketingImage,
+  galleryFromProducts,
+  marketingImageAt,
+} from "@/lib/marketing-images";
 import { categoryToSlug, usePublicProducts } from "@/lib/use-public-products";
 import { SectionHeading } from "@/components/home/section-heading";
 import { useStore } from "@/components/store-provider";
@@ -89,12 +96,10 @@ export function NewArrivalsSection() {
 }
 
 export function CampaignSection() {
-  const { data: products = [] } = usePublicProducts();
-  const hero = pickCloudinaryImage(products, media.campaignImage);
   return (
     <section className="relative min-h-[75vh] overflow-hidden">
       <LazyImage
-        src={hero}
+        src={MARKETING_CAMPAIGN_IMAGE}
         alt="Novasa streetwear campaign"
         optimizeWidth={1200}
         width={1200}
@@ -132,7 +137,7 @@ export function ShopTheLookSection() {
     Boolean(h.product),
   );
   const selected = hotspots[active]?.product ?? lookProducts[0];
-  const lookHero = pickCloudinaryImage(lookProducts, media.lookImage);
+  const lookHero = MARKETING_LOOK_IMAGE;
   if (!selected) return null;
 
   return (
@@ -185,7 +190,6 @@ export function ShopTheLookSection() {
 }
 
 export function EditSection() {
-  const { data: products = [] } = usePublicProducts();
   const edits = [
     "Street Core",
     "Night Out",
@@ -205,11 +209,8 @@ export function EditSection() {
             className={`group relative overflow-hidden ${i === 0 || i === 5 ? "col-span-2 row-span-2 aspect-[4/3]" : "aspect-square"}`}
           >
             <LazyImage
-              src={
-                products[i % products.length]?.image ||
-                pickCloudinaryImage(products, media.campaignImage)
-              }
-              alt={`${e} sample edit`}
+              src={marketingImageAt(i + 2, 800)}
+              alt={`${e} streetwear edit`}
               optimizeWidth={640}
               width={640}
               height={480}
@@ -227,12 +228,10 @@ export function EditSection() {
 }
 
 export function BrandStorySection() {
-  const { data: products = [] } = usePublicProducts();
-  const story = pickCloudinaryImage(products, media.storyImage);
   return (
     <section className="grid bg-blush lg:grid-cols-2">
       <LazyImage
-        src={story}
+        src={MARKETING_STORY_IMAGE}
         alt="Novasa brand story"
         optimizeWidth={900}
         width={900}

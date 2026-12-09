@@ -33,9 +33,9 @@ function HomePage() {
   return (
     <main>
       <CinematicHero />
-      <DiwaliOfferSection />
       <CategorySection />
       <NewArrivalsSection />
+      <DiwaliOfferSection />
       <CampaignSection />
       <EditSection />
       <BrandStorySection />

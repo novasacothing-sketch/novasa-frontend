@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { apiFetch, type ApiProduct } from "@/lib/api";
 import { products as staticProducts, type Product } from "@/lib/catalog";
 import { readCatalogCache, writeCatalogCache } from "@/lib/catalog-cache";
-import { collectImageUrls, isCloudinaryUrl } from "@/lib/product-images";
+import { collectImageUrls, isCloudinaryUrl, productGalleryUrls } from "@/lib/product-images";
 import {
   categoriesFromProducts,
   categoryToSlug,
@@ -19,8 +19,15 @@ const prefersRemoteApi = Boolean((import.meta.env.VITE_API_URL as string | undef
 function mapApiProduct(p: ApiProduct): Product {
   const id = p.id || p._id || p.slug;
   const images = collectImageUrls(p);
-  const primary = images[0] || "";
-  const secondary = images[1] || primary;
+  const display = productGalleryUrls({
+    images: p.images,
+    image: p.image,
+    altImage: p.altImage,
+    sku: p.sku,
+    slug: p.slug,
+  });
+  const primary = display[0] || images[0] || "";
+  const secondary = display[1] || display[0] || primary;
   return {
     id,
     slug: p.slug,
@@ -32,9 +39,9 @@ function mapApiProduct(p: ApiProduct): Product {
     badge: p.badge ?? undefined,
     rating: p.rating ?? 4.8,
     reviews: p.reviews ?? 0,
-    image: isCloudinaryUrl(p.image) ? p.image : primary,
-    altImage: isCloudinaryUrl(p.altImage) ? p.altImage : secondary,
-    images,
+    image: primary,
+    altImage: secondary,
+    images: display.length ? display : images,
     inStock: p.inStock ?? true,
     featured: p.featured ?? false,
   };

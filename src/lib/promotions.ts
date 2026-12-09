@@ -9,6 +9,9 @@ export const NOVASA_DROP = {
   shortLabel: "UP TO 30% OFF",
   bannerSrc:
     "https://images.unsplash.com/photo-1441986300917-6468ba532d36?auto=format&fit=crop&w=1600&q=80",
+  bannerVideoSrc:
+    (import.meta.env.VITE_OFFER_BANNER_VIDEO as string | undefined)?.trim() ||
+    "https://res.cloudinary.com/wqqwyp5t/video/upload/v1796736276/5899511-hd_1920_1080_24fps.mp4",
 } as const;
 
 /** @deprecated alias for components still importing DIWALI_SALE */

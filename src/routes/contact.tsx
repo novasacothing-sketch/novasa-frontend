@@ -123,7 +123,7 @@ function Page() {
         </div>
         <LazyImage
           src={media.campaignImage}
-          alt="Twinklingz jewellery"
+          alt="Novasa streetwear"
           optimizeWidth={720}
           className="aspect-[4/5] w-full object-cover"
         />

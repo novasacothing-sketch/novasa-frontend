@@ -78,13 +78,13 @@ function Page() {
 
       <div className="mx-auto mt-24 max-w-6xl px-5 lg:px-10">
         <p className="text-center text-xs tracking-[.24em] text-accent">FROM OUR STUDIO</p>
-        <h2 className="mt-3 text-center font-display text-4xl">The full sparkle catalog</h2>
+        <h2 className="mt-3 text-center font-display text-4xl">Studio moodboard</h2>
         <div className="mt-10 grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
           {galleryImages.map((src, i) => (
             <LazyImage
               key={`${src}-${i}`}
               src={src}
-              alt={`Twinklingz catalogue ${i + 1}`}
+              alt={`Novasa style ${i + 1}`}
               optimizeWidth={280}
               className="aspect-square w-full object-cover"
             />
