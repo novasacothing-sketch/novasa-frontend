@@ -32,7 +32,9 @@ export const STREETWEAR_MARKETING_GALLERY: readonly string[] = [
 export const MARKETING_HERO_STILL = STREETWEAR_MARKETING_GALLERY[6];
 export const MARKETING_CAMPAIGN_IMAGE = STREETWEAR_MARKETING_GALLERY[0];
 export const MARKETING_LOOK_IMAGE = STREETWEAR_MARKETING_GALLERY[5];
-export const MARKETING_STORY_IMAGE = STREETWEAR_MARKETING_GALLERY[9];
+// Brand story - lifestyle clothing shot
+export const MARKETING_STORY_IMAGE = unsplash("photo-1591195853828-11db59a44f6b", 900);
+export const MARKETING_STORY_IMAGE_FALLBACK = STREETWEAR_MARKETING_GALLERY[2];
 
 export function marketingImageAt(index: number, width = 900): string {
   const gallery = STREETWEAR_MARKETING_GALLERY;

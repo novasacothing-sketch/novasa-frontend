@@ -249,31 +249,41 @@ export function ShopTheLookSection() {
 }
 
 export function BrandStorySection() {
+  const storyImageUrl = MARKETING_STORY_IMAGE || "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?auto=format&fit=crop&w=900&q=80";
+
   return (
     <section className="grid gap-0 bg-blush lg:grid-cols-2">
       {/* Image - Hidden on mobile, shown on desktop */}
-      <div className="relative hidden h-full min-h-[480px] overflow-hidden bg-muted lg:block">
+      <div className="relative hidden h-full min-h-[480px] overflow-hidden bg-gradient-to-br from-muted to-muted/50 lg:block">
         <LazyImage
-          src={MARKETING_STORY_IMAGE}
-          alt="Novasa brand story — premium streetwear for Gen Z"
+          src={storyImageUrl}
+          alt="Novasa brand story — premium streetwear for Gen Z women and men"
           optimizeWidth={900}
           width={900}
           height={600}
           className="h-full w-full object-cover"
           priority
+          onError={(e) => {
+            const img = e.target as HTMLImageElement;
+            img.src = "https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=900&q=80";
+          }}
         />
       </div>
 
       {/* Mobile Image - Shown only on small screens */}
-      <div className="relative h-[300px] overflow-hidden bg-muted sm:h-[400px] lg:hidden">
+      <div className="relative h-[300px] overflow-hidden bg-gradient-to-br from-muted to-muted/50 sm:h-[400px] lg:hidden">
         <LazyImage
-          src={MARKETING_STORY_IMAGE}
-          alt="Novasa brand story"
+          src={storyImageUrl}
+          alt="Novasa brand story — our clothing journey"
           optimizeWidth={500}
           width={500}
           height={400}
           className="h-full w-full object-cover"
           priority
+          onError={(e) => {
+            const img = e.target as HTMLImageElement;
+            img.src = "https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=500&q=80";
+          }}
         />
       </div>
 
