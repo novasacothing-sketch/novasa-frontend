@@ -125,168 +125,212 @@ export function ProductForm({
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Name" value={form.name} onChange={(v) => onFormChange({ ...form, name: v })} />
-        <Field label="SKU" value={form.sku} onChange={(v) => onFormChange({ ...form, sku: v })} />
-        <Field label="Slug" value={form.slug} onChange={(v) => onFormChange({ ...form, slug: v })} />
-        <div className="sm:col-span-2">
-          <Label className="text-xs">Storefront category</Label>
-          <p className="mt-0.5 text-[11px] text-muted-foreground">
-            Controls shop filters and category deep links (e.g. Hoodies → /shop?category=hoodies).
-          </p>
-          <select
-            className="mt-2 w-full max-w-md border border-input bg-background px-3 py-2 text-sm"
-            value={form.category}
-            onChange={(e) => onFormChange({ ...form, category: e.target.value })}
-          >
-            {adminCategoryOptions(form.category).map((c) => (
-              <option key={c} value={c}>
-                {c}
-              </option>
-            ))}
-          </select>
-          <p className="mt-1.5 text-[11px] text-muted-foreground">
-            Shop link: /shop?category={categoryToSlug(form.category || "Tees")}
-          </p>
-        </div>
-        <Field
-          label="Price (₹)"
-          value={form.price}
-          onChange={(v) => onFormChange({ ...form, price: v })}
-          type="number"
-        />
-        <Field
-          label="MRP (₹, optional)"
-          value={form.mrp}
-          onChange={(v) => onFormChange({ ...form, mrp: v })}
-          type="number"
-        />
-        <div>
-          <Label className="text-xs">Badge</Label>
-          <select
-            className="mt-1 w-full border border-input bg-background px-3 py-2 text-sm"
-            value={form.badge}
-            onChange={(e) => onFormChange({ ...form, badge: e.target.value as ProductFormState["badge"] })}
-          >
-            {PRODUCT_BADGES.map((b) => (
-              <option key={b || "none"} value={b}>{b || "None"}</option>
-            ))}
-          </select>
+      {/* Basic Info */}
+      <div>
+        <h3 className="font-display text-lg mb-4">Basic Information</h3>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field label="Name" value={form.name} onChange={(v) => onFormChange({ ...form, name: v })} />
+          <Field label="SKU" value={form.sku} onChange={(v) => onFormChange({ ...form, sku: v })} />
+          <Field label="Slug" value={form.slug} onChange={(v) => onFormChange({ ...form, slug: v })} />
+          <div>
+            <Label className="text-xs">Badge</Label>
+            <select
+              className="mt-1 w-full border border-input bg-background px-3 py-2 text-sm rounded"
+              value={form.badge}
+              onChange={(e) => onFormChange({ ...form, badge: e.target.value as ProductFormState["badge"] })}
+            >
+              {PRODUCT_BADGES.map((b) => (
+                <option key={b || "none"} value={b}>{b || "None"}</option>
+              ))}
+            </select>
+          </div>
         </div>
       </div>
-      <div>
-        <Label className="text-xs">Description</Label>
+
+      {/* Category */}
+      <div className="border-t border-border pt-4">
+        <Label className="text-xs font-semibold">Storefront Category</Label>
+        <p className="mt-1 text-xs text-muted-foreground">
+          Controls shop filters and category deep links (e.g. Hoodies → /shop?category=hoodies).
+        </p>
+        <select
+          className="mt-2 w-full border border-input bg-background px-3 py-2 text-sm rounded"
+          value={form.category}
+          onChange={(e) => onFormChange({ ...form, category: e.target.value })}
+        >
+          {adminCategoryOptions(form.category).map((c) => (
+            <option key={c} value={c}>
+              {c}
+            </option>
+          ))}
+        </select>
+        <p className="mt-1.5 text-xs text-muted-foreground">
+          🔗 Shop link: /shop?category={categoryToSlug(form.category || "Tees")}
+        </p>
+      </div>
+
+      {/* Pricing */}
+      <div className="border-t border-border pt-4">
+        <h3 className="font-display text-lg mb-4">Pricing</h3>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field
+            label="Price (₹)"
+            value={form.price}
+            onChange={(v) => onFormChange({ ...form, price: v })}
+            type="number"
+          />
+          <Field
+            label="MRP (₹, optional)"
+            value={form.mrp}
+            onChange={(v) => onFormChange({ ...form, mrp: v })}
+            type="number"
+          />
+        </div>
+      </div>
+
+      {/* Description */}
+      <div className="border-t border-border pt-4">
+        <Label className="text-xs font-semibold">Description</Label>
         <Textarea
-          className="mt-1"
+          className="mt-2"
+          placeholder="Enter product description..."
           value={form.description}
           onChange={(e) => onFormChange({ ...form, description: e.target.value })}
         />
       </div>
-      <div className="flex flex-wrap gap-6">
-        <Toggle
-          label="Published"
-          checked={form.published}
-          onCheckedChange={(v) => onFormChange({ ...form, published: v })}
-        />
-        <Toggle
-          label="In stock"
-          checked={form.inStock}
-          onCheckedChange={(v) => onFormChange({ ...form, inStock: v })}
-        />
-        <Toggle
-          label="Featured"
-          checked={form.featured}
-          onCheckedChange={(v) => onFormChange({ ...form, featured: v })}
-        />
+
+      {/* Status Toggles */}
+      <div className="border-t border-border pt-4">
+        <h3 className="font-display text-lg mb-4">Status</h3>
+        <div className="space-y-3">
+          <Toggle
+            label="Published"
+            checked={form.published}
+            onCheckedChange={(v) => onFormChange({ ...form, published: v })}
+          />
+          <Toggle
+            label="In stock"
+            checked={form.inStock}
+            onCheckedChange={(v) => onFormChange({ ...form, inStock: v })}
+          />
+          <Toggle
+            label="Featured"
+            checked={form.featured}
+            onCheckedChange={(v) => onFormChange({ ...form, featured: v })}
+          />
+        </div>
       </div>
 
       {mode === "edit" && productId && product && (
         <div className="border-t border-border pt-6">
-          <h4 className="font-display text-xl">Photo order ({gallery.length})</h4>
-          <p className="mt-1 max-w-2xl text-xs text-muted-foreground">
-            Image <strong>1</strong> is the shop thumbnail and first photo on the product page. Use the arrows to
-            change order, or <strong>Make #1</strong> to jump a photo to the front.
+          <h3 className="font-display text-lg mb-2">Product Images ({gallery.length})</h3>
+          <p className="text-xs text-muted-foreground mb-4">
+            Image <strong>#1</strong> appears as the shop thumbnail. Use controls below to reorder or remove images.
           </p>
-          <div className="mt-4 flex flex-wrap gap-3">
+
+          {/* Gallery Grid - Responsive */}
+          <div className="mb-6 grid gap-3 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
             {gallery.map((src, i) => (
-              <div key={`${src}-${i}`} className="relative w-32 border border-border bg-muted">
-                <span className="absolute left-1 top-1 z-10 rounded bg-background/95 px-1.5 py-0.5 text-[10px] font-semibold tabular-nums shadow-sm">
-                  #{i + 1}
-                </span>
-                <LazyImage src={src} alt="" optimizeWidth={224} className="aspect-square w-full object-cover" />
-                {i === 0 && (
-                  <span className="absolute right-1 top-1 bg-primary px-1.5 py-0.5 text-[9px] text-primary-foreground">
-                    PRIMARY
+              <div key={`${src}-${i}`} className="group relative bg-muted border border-border rounded-lg overflow-hidden">
+                {/* Image Preview */}
+                <div className="relative aspect-square bg-muted">
+                  <LazyImage src={src} alt="" optimizeWidth={224} className="w-full h-full object-cover" />
+
+                  {/* Position Badge */}
+                  <span className="absolute left-1 top-1 z-10 rounded bg-black/60 px-1.5 py-0.5 text-xs font-semibold text-white">
+                    #{i + 1}
                   </span>
-                )}
-                {!isCloudinaryUrl(src) && (
-                  <span className="absolute inset-0 flex items-center justify-center bg-destructive/80 text-[10px] text-white">
-                    Not Cloudinary
-                  </span>
-                )}
-                <div className="flex border-t border-border">
+
+                  {/* Primary Badge */}
+                  {i === 0 && (
+                    <span className="absolute right-1 top-1 bg-primary px-1.5 py-0.5 text-xs font-semibold text-primary-foreground rounded">
+                      PRIMARY
+                    </span>
+                  )}
+
+                  {/* Invalid Cloudinary Badge */}
+                  {!isCloudinaryUrl(src) && (
+                    <span className="absolute inset-0 flex items-center justify-center bg-destructive/80 text-xs text-white font-semibold">
+                      ⚠️ Invalid URL
+                    </span>
+                  )}
+
+                  {/* Hover Overlay */}
+                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <a
+                      href={src}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="bg-white p-1.5 rounded hover:bg-gray-100"
+                      title="Open in Cloudinary"
+                    >
+                      <ExternalLink className="size-4 text-black" />
+                    </a>
+                  </div>
+                </div>
+
+                {/* Controls - Responsive */}
+                <div className="border-t border-border bg-background p-1.5 flex gap-0.5 flex-wrap">
                   <Button
                     type="button"
                     size="sm"
                     variant="ghost"
-                    className="h-8 px-1.5"
+                    className="h-7 px-1.5 flex-1 text-xs"
                     disabled={i === 0}
-                    aria-label="Move earlier"
+                    title="Move left"
                     onClick={() => moveImage(i, -1, gallery).catch((e) => toast.error(e.message))}
                   >
-                    <ChevronLeft className="size-4" />
+                    <ChevronLeft className="size-3" />
                   </Button>
                   <Button
                     type="button"
                     size="sm"
                     variant="ghost"
-                    className="h-8 px-1.5"
+                    className="h-7 px-1.5 flex-1 text-xs"
                     disabled={i === gallery.length - 1}
-                    aria-label="Move later"
+                    title="Move right"
                     onClick={() => moveImage(i, 1, gallery).catch((e) => toast.error(e.message))}
                   >
-                    <ChevronRight className="size-4" />
+                    <ChevronRight className="size-3" />
                   </Button>
                   <Button
                     type="button"
                     size="sm"
                     variant="ghost"
-                    className="h-8 flex-1 text-[10px]"
+                    className="h-7 px-1.5 col-span-2 text-xs"
                     disabled={i === 0}
+                    title="Set as primary"
                     onClick={() => setCover(src, gallery).catch((e) => toast.error(e.message))}
                   >
-                    <Star className="mr-0.5 size-3" /> #1
+                    <Star className="size-3 mr-0.5" /> Set #1
                   </Button>
                   <Button
                     type="button"
                     size="sm"
                     variant="ghost"
-                    className="h-8 px-2 text-destructive"
+                    className="h-7 px-1.5 text-destructive col-span-2"
+                    title="Delete image"
                     onClick={() => removeImage(i).catch((e) => toast.error(e.message))}
                   >
                     <Trash2 className="size-3" />
                   </Button>
                 </div>
-                <a
-                  href={src}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="absolute right-1 top-1 rounded bg-background/90 p-1"
-                  aria-label="Open in Cloudinary"
-                >
-                  <ExternalLink className="size-3" />
-                </a>
               </div>
             ))}
           </div>
-          <Label className="mt-4 block text-xs">Add images (uploads to Cloudinary)</Label>
-          <Input
-            type="file"
-            accept="image/*"
-            multiple
-            className="mt-1 max-w-md"
-            onChange={(e) => uploadImages(e.target.files).catch((err) => toast.error(err.message))}
-          />
+
+          {/* File Upload */}
+          <div className="bg-muted/50 border-2 border-dashed border-border rounded-lg p-4 sm:p-6">
+            <Label className="text-xs font-semibold block mb-2">📸 Upload New Images</Label>
+            <p className="text-xs text-muted-foreground mb-3">Select one or multiple images to upload to Cloudinary</p>
+            <Input
+              type="file"
+              accept="image/*"
+              multiple
+              className="text-xs"
+              onChange={(e) => uploadImages(e.target.files).catch((err) => toast.error(err.message))}
+            />
+          </div>
         </div>
       )}
 
