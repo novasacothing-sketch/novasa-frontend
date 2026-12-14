@@ -33,7 +33,7 @@ export const emptyProductForm: ProductFormState = {
   name: "",
   sku: "",
   slug: "",
-  category: "Necklaces",
+  category: "Tees",
   price: "",
   mrp: "",
   badge: "",
