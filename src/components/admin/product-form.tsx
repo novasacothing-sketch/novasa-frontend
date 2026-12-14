@@ -125,6 +125,31 @@ export function ProductForm({
 
   return (
     <div className="space-y-6">
+      {/* Help Banner */}
+      {mode === "create" && (
+        <div className="p-3 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-lg flex gap-3">
+          <div className="text-lg">📝</div>
+          <div className="flex-1 min-w-0">
+            <p className="text-xs font-semibold text-amber-900 dark:text-amber-100">Creating a New Product?</p>
+            <p className="text-xs text-amber-800 dark:text-amber-200 mt-1">
+              1️⃣ Fill out product details below • 2️⃣ Click "Create product" • 3️⃣ Upload images on the next page
+            </p>
+          </div>
+        </div>
+      )}
+
+      {mode === "edit" && (
+        <div className="p-3 bg-green-50 dark:bg-green-950/30 border border-green-200 dark:border-green-800 rounded-lg flex gap-3">
+          <div className="text-lg">✏️</div>
+          <div className="flex-1 min-w-0">
+            <p className="text-xs font-semibold text-green-900 dark:text-green-100">Editing Product</p>
+            <p className="text-xs text-green-800 dark:text-green-200 mt-1">
+              Scroll down to "Product Images" section to upload, reorder, or delete images.
+            </p>
+          </div>
+        </div>
+      )}
+
       {/* Basic Info */}
       <div>
         <h3 className="font-display text-lg mb-4">Basic Information</h3>
@@ -335,17 +360,35 @@ export function ProductForm({
       )}
 
       <div className="flex flex-wrap gap-2 border-t border-border pt-6">
-        <Button onClick={() => saveMutation.mutate()} disabled={saveMutation.isPending}>
-          {mode === "edit" ? "Save changes" : "Create product"}
+        <Button
+          onClick={() => saveMutation.mutate()}
+          disabled={saveMutation.isPending}
+          size="lg"
+        >
+          {mode === "edit" ? "💾 Save changes" : "✨ Create product"}
         </Button>
         <Button variant="outline" asChild>
           <Link to="/admin/products">Back to list</Link>
         </Button>
       </div>
+
       {mode === "create" && (
-        <p className="text-xs text-muted-foreground">
-          After creating, you’ll be taken to the edit page to upload photos.
-        </p>
+        <div className="mt-6 p-4 bg-blue-50 dark:bg-blue-950/30 border-2 border-blue-200 dark:border-blue-800 rounded-lg">
+          <h4 className="font-semibold text-sm text-blue-900 dark:text-blue-100 mb-2">📸 Workflow: How to Add Product Images</h4>
+          <ol className="text-xs text-blue-800 dark:text-blue-200 space-y-1.5">
+            <li><strong>Step 1:</strong> Fill in product details above (Name, Price, Category, etc)</li>
+            <li><strong>Step 2:</strong> Click "✨ Create product" button</li>
+            <li><strong>Step 3:</strong> You’ll be taken to the edit page</li>
+            <li><strong>Step 4:</strong> Scroll down to "Product Images" section</li>
+            <li><strong>Step 5:</strong> Click the file input area and select images</li>
+            <li><strong>Step 6:</strong> Images upload to Cloudinary automatically</li>
+            <li><strong>Step 7:</strong> Reorder images by position (image #1 is the cover)</li>
+            <li><strong>Step 8:</strong> Click "💾 Save changes" when done</li>
+          </ol>
+          <p className="text-xs text-blue-700 dark:text-blue-300 mt-3 pt-3 border-t border-blue-200 dark:border-blue-800">
+            💡 <strong>Tip:</strong> Make sure your best product photo is first (position #1) - that’s what customers see!
+          </p>
+        </div>
       )}
     </div>
   );
