@@ -23,9 +23,9 @@ import { CheckoutAuthDialog } from "@/components/checkout/checkout-auth-dialog";
 export const Route = createFileRoute("/checkout")({
   head: () => ({
     meta: [
-      { title: "Secure Checkout | Twinklingz" },
-      { name: "description", content: "Complete your Twinklingz order with secure online payment." },
-      { property: "og:title", content: "Secure Checkout | Twinklingz" },
+      { title: "Secure Checkout | Novasa" },
+      { name: "description", content: "Complete your Novasa order with secure online payment." },
+      { property: "og:title", content: "Secure Checkout | Novasa" },
       { property: "og:description", content: "Complete your order securely." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -710,7 +710,7 @@ function Page() {
           </div>
           <p className="mt-4 flex items-start gap-2 text-xs leading-5 text-muted-foreground">
             <Lock className="mt-0.5 size-3.5 shrink-0" aria-hidden />
-            Card and UPI details are processed by Razorpay — never stored on Twinklingz servers.
+            Card and UPI details are processed by Razorpay — never stored on Novasa servers.
           </p>
         </aside>
       </form>

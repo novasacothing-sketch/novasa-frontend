@@ -6,7 +6,7 @@ import { emptyProductForm } from "@/lib/admin-product-form";
 import type { ApiProduct } from "@/lib/api";
 
 export const Route = createFileRoute("/admin/products/new")({
-  head: () => ({ meta: [{ title: "Add product | Twinklingz Admin" }] }),
+  head: () => ({ meta: [{ title: "Add product | Novasa Admin" }] }),
   component: NewProductPage,
 });
 

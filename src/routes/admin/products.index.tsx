@@ -13,7 +13,7 @@ import { adminCategoryOptions } from "@/lib/admin-product-form";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/admin/products/")({
-  head: () => ({ meta: [{ title: "Products | Twinklingz Admin" }] }),
+  head: () => ({ meta: [{ title: "Products | Novasa Admin" }] }),
   component: ProductsListPage,
 });
 

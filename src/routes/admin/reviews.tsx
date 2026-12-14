@@ -19,7 +19,7 @@ type AdminReview = {
 };
 
 export const Route = createFileRoute("/admin/reviews")({
-  head: () => ({ meta: [{ title: "Reviews | Twinklingz Admin" }] }),
+  head: () => ({ meta: [{ title: "Reviews | Novasa Admin" }] }),
   component: ReviewsAdminPage,
 });
 

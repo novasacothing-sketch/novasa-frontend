@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Search } from "lucide-react";
 import { ProductCard } from "@/components/product-card";
 import { usePublicProducts } from "@/lib/use-public-products";
-export const Route=createFileRoute("/search")({head:()=>({meta:[{title:"Search Jewellery | Twinklingz"},{name:"description",content:"Search the Twinklingz jewellery collection."},{property:"og:title",content:"Search Jewellery | Twinklingz"},{property:"og:description",content:"Find your next favourite piece."},{property:"og:type",content:"website"},{name:"twitter:card",content:"summary"}]}),component:Page});
+export const Route=createFileRoute("/search")({head:()=>({meta:[{title:"Search Jewellery | Novasa"},{name:"description",content:"Search the Novasa jewellery collection."},{property:"og:title",content:"Search Jewellery | Novasa"},{property:"og:description",content:"Find your next favourite piece."},{property:"og:type",content:"website"},{name:"twitter:card",content:"summary"}]}),component:Page});
 function Page() {
   const { data: products = [] } = usePublicProducts();
   const [q, setQ] = useState("");

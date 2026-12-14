@@ -7,10 +7,10 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/account")({
   head: () => ({
     meta: [
-      { title: "My Account | Twinklingz" },
-      { name: "description", content: "Sign in to manage your Twinklingz profile and leave verified product reviews." },
-      { property: "og:title", content: "My Account | Twinklingz" },
-      { property: "og:description", content: "Manage your Twinklingz account." },
+      { title: "My Account | Novasa" },
+      { name: "description", content: "Sign in to manage your Novasa profile and leave verified product reviews." },
+      { property: "og:title", content: "My Account | Novasa" },
+      { property: "og:description", content: "Manage your Novasa account." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -32,7 +32,7 @@ function Page() {
     try {
       if (mode === "register") {
         await register(name.trim(), email, password);
-        toast.success("Welcome to Twinklingz");
+        toast.success("Welcome to Novasa");
       } else {
         await signIn(email, password);
         toast.success("Signed in");

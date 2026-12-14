@@ -32,10 +32,10 @@ export const Route = createFileRoute("/shop")({
   }),
   head: () => ({
     meta: [
-      { title: "Shop All Jewellery | Twinklingz" },
+      { title: "Shop All Jewellery | Novasa" },
       { name: "description", content: "Shop premium fashion necklaces, earrings, and bracelets." },
-      { property: "og:title", content: "Shop All Jewellery | Twinklingz" },
-      { property: "og:description", content: "Discover the complete Twinklingz jewellery collection." },
+      { property: "og:title", content: "Shop All Jewellery | Novasa" },
+      { property: "og:description", content: "Discover the complete Novasa jewellery collection." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

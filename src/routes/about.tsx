@@ -8,13 +8,13 @@ import { BRAND, FOUNDER_STORY } from "@/lib/cms-settings";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About Us | Twinklingz By Priya Kaur" },
+      { title: "About Us | Novasa By Priya Kaur" },
       {
         name: "description",
         content:
-          "The story behind Twinklingz By Priya Kaur — a journey of purpose, passion, and sparkle. Premium fashion jewellery curated with heart.",
+          "The story behind Novasa By Priya Kaur — a journey of purpose, passion, and sparkle. Premium fashion jewellery curated with heart.",
       },
-      { property: "og:title", content: "About Us | Twinklingz By Priya Kaur" },
+      { property: "og:title", content: "About Us | Novasa By Priya Kaur" },
       {
         property: "og:description",
         content: FOUNDER_STORY.subtitle,
@@ -37,7 +37,7 @@ function Page() {
           <div className="lg:sticky lg:top-32">
             <LazyImage
               src={founderPortrait}
-              alt="Priya Kaur, Founder of Twinklingz By Priya Kaur"
+              alt="Priya Kaur, Founder of Novasa By Priya Kaur"
               optimizeWidth={800}
               width={800}
               height={1000}

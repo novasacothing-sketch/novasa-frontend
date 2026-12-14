@@ -7,9 +7,9 @@ import { usePublicProducts } from "@/lib/use-public-products";
 export const Route = createFileRoute("/wishlist")({
   head: () => ({
     meta: [
-      { title: "Wishlist | Twinklingz" },
-      { name: "description", content: "Your saved Twinklingz jewellery favourites." },
-      { property: "og:title", content: "Wishlist | Twinklingz" },
+      { title: "Wishlist | Novasa" },
+      { name: "description", content: "Your saved Novasa jewellery favourites." },
+      { property: "og:title", content: "Wishlist | Novasa" },
       { property: "og:description", content: "Your saved jewellery favourites." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

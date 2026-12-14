@@ -54,7 +54,7 @@ export async function openRazorpayCheckout(params: RazorpayCheckoutParams) {
     key: params.keyId,
     amount: params.amount,
     currency: params.currency,
-    name: params.name || "Twinklingz",
+    name: params.name || "Novasa",
     description: params.description || "Order payment",
     order_id: params.orderId,
     prefill: params.prefill,

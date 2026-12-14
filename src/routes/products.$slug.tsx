@@ -24,9 +24,9 @@ export const Route = createFileRoute("/products/$slug")({
     const name = p?.name ?? "Jewellery";
     return {
       meta: [
-        { title: `${name} | Twinklingz` },
-        { name: "description", content: `Discover ${name}, premium fashion jewellery by Twinklingz.` },
-        { property: "og:title", content: `${name} | Twinklingz` },
+        { title: `${name} | Novasa` },
+        { name: "description", content: `Discover ${name}, premium fashion jewellery by Novasa.` },
+        { property: "og:title", content: `${name} | Novasa` },
         { property: "og:description", content: "Elegant fashion jewellery for your moments." },
         { property: "og:type", content: "product" },
         { name: "twitter:card", content: "summary_large_image" },
@@ -246,7 +246,7 @@ function Page() {
               <div className="space-y-5">
                 <div className="divide-y divide-border rounded-lg border border-border">
                   <PdpAccordion title="About this piece">
-                    Premium fashion jewellery from Twinklingz. Photos show the exact style {product.sku} — multiple
+                    Premium fashion jewellery from Novasa. Photos show the exact style {product.sku} — multiple
                     angles are available in the gallery above.
                   </PdpAccordion>
                 </div>

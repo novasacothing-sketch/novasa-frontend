@@ -5,9 +5,9 @@ import { usePublicProducts } from "@/lib/use-public-products";
 export const Route = createFileRoute("/new-arrivals")({
   head: () => ({
     meta: [
-      { title: "New Arrivals | Twinklingz" },
-      { name: "description", content: "Fresh fashion jewellery, just in at Twinklingz." },
-      { property: "og:title", content: "New Arrivals | Twinklingz" },
+      { title: "New Arrivals | Novasa" },
+      { name: "description", content: "Fresh fashion jewellery, just in at Novasa." },
+      { property: "og:title", content: "New Arrivals | Novasa" },
       { property: "og:description", content: "Fresh sparkle, made for your next moment." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

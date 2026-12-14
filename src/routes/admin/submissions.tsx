@@ -18,7 +18,7 @@ type Submission = {
 };
 
 export const Route = createFileRoute("/admin/submissions")({
-  head: () => ({ meta: [{ title: "Form submissions | Twinklingz Admin" }] }),
+  head: () => ({ meta: [{ title: "Form submissions | Novasa Admin" }] }),
   component: SubmissionsPage,
 });
 

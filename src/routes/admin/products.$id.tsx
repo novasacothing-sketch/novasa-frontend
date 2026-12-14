@@ -9,7 +9,7 @@ import { getAdminToken } from "@/lib/admin-auth";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/admin/products/$id")({
-  head: () => ({ meta: [{ title: "Edit product | Twinklingz Admin" }] }),
+  head: () => ({ meta: [{ title: "Edit product | Novasa Admin" }] }),
   component: EditProductPage,
 });
 

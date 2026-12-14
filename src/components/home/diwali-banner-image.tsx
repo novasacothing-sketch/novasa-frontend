@@ -26,7 +26,7 @@ export function DiwaliBannerImage({
       <source media="(max-width: 767px)" srcSet={mobileOptimized} />
       <LazyImage
         src={desktop}
-        alt="Twinklingz Diwali Festive Sale — Flat 25% off on all products"
+        alt="Novasa Diwali Festive Sale — Flat 25% off on all products"
         optimizeWidth={1400}
         width={1024}
         height={571}

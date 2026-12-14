@@ -5,7 +5,7 @@ import { getAdminToken } from "@/lib/admin-auth";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/admin/dashboard")({
-  head: () => ({ meta: [{ title: "Admin Dashboard | Twinklingz" }] }),
+  head: () => ({ meta: [{ title: "Admin Dashboard | Novasa" }] }),
   component: DashboardPage,
 });
 

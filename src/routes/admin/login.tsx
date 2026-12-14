@@ -8,7 +8,7 @@ import { toast } from "sonner";
 
 export const Route = createFileRoute("/admin/login")({
   head: () => ({
-    meta: [{ title: "Admin Login | Twinklingz" }, { name: "robots", content: "noindex" }],
+    meta: [{ title: "Admin Login | Novasa" }, { name: "robots", content: "noindex" }],
   }),
   component: LoginPage,
 });

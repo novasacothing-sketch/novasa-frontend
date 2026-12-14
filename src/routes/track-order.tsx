@@ -11,9 +11,9 @@ export const Route = createFileRoute("/track-order")({
   }),
   head: () => ({
     meta: [
-      { title: "Track Your Order | Twinklingz" },
+      { title: "Track Your Order | Novasa" },
       { name: "description", content: "Enter your order number and the email or mobile number used at checkout." },
-      { property: "og:title", content: "Track Your Order | Twinklingz" },
+      { property: "og:title", content: "Track Your Order | Novasa" },
       { property: "og:description", content: "Enter your order number and the email or mobile number used at checkout." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -4,12 +4,12 @@ import { RETURN_REFUND_POLICY } from "@/lib/cms-settings";
 export const Route = createFileRoute("/return-policy")({
   head: () => ({
     meta: [
-      { title: "Sales Policy | Twinklingz" },
+      { title: "Sales Policy | Novasa" },
       {
         name: "description",
-        content: "Twinklingz sales policy — all sales are final.",
+        content: "Novasa sales policy — all sales are final.",
       },
-      { property: "og:title", content: "Sales Policy | Twinklingz" },
+      { property: "og:title", content: "Sales Policy | Novasa" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

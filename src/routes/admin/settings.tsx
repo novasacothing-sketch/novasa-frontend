@@ -11,7 +11,7 @@ import { toast } from "sonner";
 import { useEffect, useState } from "react";
 
 export const Route = createFileRoute("/admin/settings")({
-  head: () => ({ meta: [{ title: "Site settings | Twinklingz Admin" }] }),
+  head: () => ({ meta: [{ title: "Site settings | Novasa Admin" }] }),
   component: SettingsPage,
 });
 

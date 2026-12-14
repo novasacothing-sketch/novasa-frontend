@@ -37,7 +37,7 @@ const STATUS_FILTERS: { id: "all" | ReviewStatus; label: string }[] = [
 ];
 
 export const Route = createFileRoute("/admin/manage-reviews")({
-  head: () => ({ meta: [{ title: "Manage reviews | Twinklingz Admin" }] }),
+  head: () => ({ meta: [{ title: "Manage reviews | Novasa Admin" }] }),
   component: ManageReviewsPage,
 });
 

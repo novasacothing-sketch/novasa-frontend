@@ -14,7 +14,7 @@ export function getProductShareUrl(slug: string): string {
 }
 
 export function getProductShareMessage({ name, price }: ProductSharePayload): string {
-  const line = `Check out ${name} on Twinklingz`;
+  const line = `Check out ${name} on Novasa`;
   if (price == null || Number.isNaN(price)) return line;
   return `${line} — ${formatPrice(price)}`;
 }
@@ -43,7 +43,7 @@ export async function nativeShareProduct(payload: ProductSharePayload): Promise<
   const text = getProductShareMessage(payload);
   try {
     await navigator.share({
-      title: `${payload.name} | Twinklingz`,
+      title: `${payload.name} | Novasa`,
       text,
       url,
     });

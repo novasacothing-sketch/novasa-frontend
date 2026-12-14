@@ -51,7 +51,7 @@ type OrderRow = {
 const fulfillmentOptions = ["received", "processing", "shipped", "delivered", "cancelled"] as const;
 
 export const Route = createFileRoute("/admin/orders")({
-  head: () => ({ meta: [{ title: "Orders | Twinklingz Admin" }] }),
+  head: () => ({ meta: [{ title: "Orders | Novasa Admin" }] }),
   component: OrdersPage,
 });
 
@@ -84,7 +84,7 @@ function OrdersPage() {
     try {
       await apiDownload(`/admin/orders/${order._id}/invoice`, {
         token,
-        filename: `Twinklingz-Invoice-${order.orderNumber}.pdf`,
+        filename: `Novasa-Invoice-${order.orderNumber}.pdf`,
       });
       toast.success("Invoice downloaded");
     } catch (e) {

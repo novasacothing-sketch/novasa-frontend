@@ -17,7 +17,7 @@ export {
   marketingImageAt,
 } from "@/lib/streetwear-marketing-images";
 
-/** Legacy Twinklingz jewellery placeholders — replaced on the storefront. */
+/** Legacy Novasa jewellery placeholders — replaced on the storefront. */
 export function isLegacyJewelleryImage(url: string): boolean {
   if (!url) return true;
   const u = url.toLowerCase();
